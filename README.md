@@ -8,11 +8,12 @@
 ![Docker](https://img.shields.io/badge/docker-zhufree32%2Ffreemedia-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Stack](https://img.shields.io/badge/backend-Go%20%7C%20PostgreSQL%2016-00ADD8?style=flat-square)
 ![License](https://img.shields.io/badge/license-Closed%20Source-64748b?style=flat-square)
+[![Telegram](https://img.shields.io/badge/Telegram-交流群组-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/fmdeia)
 
 专为 **115 网盘** 打造的一站式自动化媒体平台：打通 **网盘 + PT 双通道**，从 **订阅追更 → 转存/下载 → 整理洗版与跨库复核 → 媒体信息提前清洗映射 & 演员中文化 → STRM 同步 → 内置媒体库直链播放** 全流程闭环。<br/>
 原生支持 **115 小号负载均衡、分享直链池、小号播放免秒传**，并自带 **Emby 协议兼容媒体库服务端**，单容器开箱即用，无需外部 Emby。
 
-[快速部署](#-快速部署) · [核心亮点](#-核心特色与功能) · [配置手册](./docs/CONFIGURATION.md) · [常见问题](#-常见问题) · [问题反馈](https://github.com/zhufree32/FreeMedia/issues)
+[快速部署](#-快速部署) · [核心亮点](#-核心特色与功能) · [配置手册](./docs/CONFIGURATION.md) · [常见问题](#-常见问题) · [Telegram 交流群](https://t.me/fmdeia) · [问题反馈](https://github.com/zhufree32/FreeMedia/issues)
 
 </div>
 
@@ -186,6 +187,13 @@ docker exec freemedia-db pg_dump -U freemedia -Fc freemedia > freemedia_$(date +
 
 请参阅 [配置与使用手册（docs/CONFIGURATION.md）](./docs/CONFIGURATION.md)，涵盖 115 扫码、STRM 映射、整理规则、刮削与资料缺口、TG/PT/订阅、反向代理完整说明。
 </details>
+
+---
+
+## 💬 交流与反馈
+
+- **Telegram 交流群**：[https://t.me/fmdeia](https://t.me/fmdeia)
+- **问题与建议反馈**：[GitHub Issues](https://github.com/zhufree32/FreeMedia/issues)
 
 ---
 
