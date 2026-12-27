@@ -1,0 +1,76 @@
+name: freemedia
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:16
+    container_name: freemedia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: freemedia
+      POSTGRES_USER: freemedia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-freemedia_db_pass}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U freemedia -d freemedia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging: *default-logging
+
+  fm:
+    image: zhufree32/freemedia:latest
+    container_name: freemedia-fm
+    restart: unless-stopped
+    # 如需启用 Intel QSV / VAAPI 硬件转码，取消以下注释并确认宿主机存在 /dev/dri
+    # devices:
+    #   - "/dev/dri:/dev/dri"
+    # group_add:
+    #   - "44"    # video 组 GID，可用 `getent group video` 查看
+    #   - "105"   # render 组 GID，可用 `getent group render` 查看
+    volumes:
+      # 持久化自动生成的加密密钥（.encryption_key），请勿删除
+      - ./data/config:/app/data
+      - ./data/logs:/app/logs
+      - ./data/hls-cache:/app/hls-cache
+      - ./data/mlib-images:/app/mlib-images
+      # 按需挂载你的本地 STRM / 媒体 / 下载目录（容器内路径需与后台规则配置一致）
+      # - /path/to/strm:/media/strm
+      # - /path/to/downloads:/downloads
+    ports:
+      - "${ADMIN_PORT:-15066}:15066"
+      - "${MLIB_PORT:-18200}:18200"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      FM_ADMIN_ADDR: ":15066"
+      FM_MLIB_ADDR: ":18200"
+      FM_DATA_DIR: /app/data
+      FM_ADMIN_PUBLIC_URL: ${FM_ADMIN_PUBLIC_URL:-http://127.0.0.1:15066}
+      FM_LOG_DIR: /app/logs
+      FREEMEDIA_MLIB_IMAGE_ROOT: /app/mlib-images
+      FREEMEDIA_HLS_SUB_CACHE: /app/hls-cache
+      DATABASE_URL: postgresql://freemedia:${POSTGRES_PASSWORD:-freemedia_db_pass}@db:5432/freemedia
+      # 以下均为可选覆盖项：留空时加密密钥自动生成并保存至 /app/data/.encryption_key；
+      # 空库首次启动默认管理员为 admin / password（登录后请立即修改密码）
+      FREEMEDIA_ENCRYPTION_KEY: ${FREEMEDIA_ENCRYPTION_KEY:-}
+      FREEMEDIA_JWT_SECRET: ${FREEMEDIA_JWT_SECRET:-}
+      FREEMEDIA_JWT_EXPIRE_HOURS: ${FREEMEDIA_JWT_EXPIRE_HOURS:-168}
+      FREEMEDIA_ADMIN_USER: ${FREEMEDIA_ADMIN_USER:-admin}
+      FREEMEDIA_ADMIN_PASSWORD: ${FREEMEDIA_ADMIN_PASSWORD:-}
+      FREEMEDIA_LOG_LEVEL: ${FREEMEDIA_LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:15066/healthz',timeout=3);urllib.request.urlopen('http://127.0.0.1:18200/healthz',timeout=3)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging

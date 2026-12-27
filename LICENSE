@@ -1,0 +1,34 @@
+FreeMedia License (Closed-Source / Proprietary)
+Copyright (c) 2026 zhufree32. All Rights Reserved.
+
+1. 授权范围（Grant of Use）
+   本软件以预构建 Docker 镜像（zhufree32/freemedia）形式发布，源代码不对外开源。
+   在遵守本许可条款的前提下，授权个人用户免费拉取并部署本镜像，仅用于个人、非商业
+   的自托管（Self-Hosted）用途。
+
+2. 限制条款（Restrictions）
+   未经版权所有者书面许可，您不得：
+   - 对本软件进行反编译、逆向工程、拆解或试图提取源代码；
+   - 修改、重新打包、镜像搬运或向第三方二次分发本软件镜像及核心程序；
+   - 将本软件用于商业服务、付费转售、SaaS 托管或任何营利性用途；
+   - 移除或篡改本软件中的版权声明、版本标识或相关说明。
+
+3. 免责声明（Disclaimer）
+   本软件按“现状”（AS IS）提供，不附带任何明示或暗示的担保（包括但不限于适销性、
+   特定用途适用性及不侵权担保）。作者不对因使用或无法使用本软件而导致的任何数据
+   丢失、网盘账号风控或直接/间接损失承担责任。
+
+   使用者应确保其处理的媒体资源、第三方接口与订阅来源均符合当地法律法规及对应平
+   台的服务条款。
+
+4. 权利保留（Reservation of Rights）
+   本许可未明确授予的所有权利均由版权所有者保留。
+
+---
+
+English Summary:
+FreeMedia is distributed strictly as a closed-source, pre-built Docker image
+for personal, non-commercial self-hosted use only. Reverse engineering,
+redistribution, re-hosting, and commercial use are prohibited without prior
+written permission from the copyright holder (zhufree32). The software is
+provided "AS IS" without warranty of any kind.
