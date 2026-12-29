@@ -51,6 +51,25 @@
 
 ---
 
+## 🎬 配套 Windows 桌面轻播放器（FreeMedia Player）
+
+针对电脑浏览器直接播放 4K / HDR / 杜比视界 / 无损音轨容易触发转码、占用 NAS 上行的问题，项目配套提供轻量 **Windows 绿色免安装播放窗**（内置开源官方 `libmpv` 硬解内核 + 透明浮层界面）：
+
+- **下载发布包**：[GitHub Releases — FreeMedia Player v1.0.0 (win-x64)](https://github.com/zhufree32/FreeMedia/releases/tag/player-v1.0.0)
+- **核心体验**：
+  - **网页点播无感唤起**：平时后台 **0 驻留、0 内存**；在媒体库网页点播放自动弹出专用播放窗，不再像外部播放器那样手动切应用或丢进度。
+  - **原生硬解直出**：支持 4K、HDR、杜比视界 Profile 5（`gpu-next`）、DTS-HD / TrueHD 与 ASS/PGS 特效字幕，302 直连免转码不占 NAS 资源。
+  - **深度双向联动**：断点续播、多版本无缝切换（保持当前播放秒数）、同季选集抽屉、片头跳过、片尾自动连播下一集、音轨/字幕清洗后名称显示、进度条缓冲段与实时加载网速（MB/s）。
+  - **原生弹幕支持**：兼容管理员默认与个人自定义的 `logvar/danmu-api` 弹幕源，支持 60fps 透明弹幕、手动搜片换源、时间偏移微调与外观设置。
+- **3 步上手**：
+  1. 下载 `FreeMediaPlayer-v1.0.0-win-x64.zip` 并**完整解压**到固定文件夹（如 `D:\FreeMediaPlayer\`）。
+  2. 双击运行一次 `FreeMediaPlayer.exe`（自动完成网页联动注册，无需管理员权限，**重启电脑依然有效**；若杀软拦截可放行或按提示一键导入 `.reg`）。
+  3. 登录内置媒体库网页 → 「个人空间 → 个人偏好」开启 **「优先使用 FreeMedia 轻播放窗」**，之后点播放即可自动唤起（`https://` 访问时首次勾选「始终允许」即可永久免弹窗）。
+
+> **说明**：发布包仅含 3 个纯净文件（`FreeMediaPlayer.exe`、`libmpv-2.dll`、`WebView2Loader.dll`），其中 `libmpv-2.dll` 采用开源 `shinchiro/mpv-winbuild-cmake` 官方构建（`20261210`）。Windows 10/11 默认已自带 WebView2 Runtime。
+
+---
+
 ## 🏗 架构概览
 
 ```text
